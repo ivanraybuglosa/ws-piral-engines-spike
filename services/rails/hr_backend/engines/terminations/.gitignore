@@ -1,0 +1,8 @@
+/.bundle/
+/doc/
+/log/*.log
+/pkg/
+/tmp/
+
+# Node dependencies (if any tooling/assets are built here)
+node_modules/

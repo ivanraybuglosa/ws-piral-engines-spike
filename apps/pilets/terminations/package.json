@@ -1,0 +1,43 @@
+{
+  "name": "terminations",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "pilet"
+  ],
+  "devDependencies": {
+    "@types/node": "latest",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "piral-cli": "1.9.2",
+    "piral-cli-webpack5": "1.9.2",
+    "piral-shell": "file:../../../piral-shell-1.0.0.tgz",
+    "react": "^18",
+    "react-dom": "^18",
+    "react-router": "^5",
+    "react-router-dom": "^5",
+    "tslib": "latest",
+    "typescript": "latest"
+  },
+  "scripts": {
+    "start": "pilet debug",
+    "build": "pilet build",
+    "upgrade": "pilet upgrade",
+    "postinstall": "pilet declaration"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "importmap": {
+    "inherit": [
+      "piral-shell"
+    ],
+    "imports": {}
+  },
+  "dependencies": {
+    "@tanstack/react-router": "^1.147.3"
+  },
+  "source": "src/index.tsx"
+}

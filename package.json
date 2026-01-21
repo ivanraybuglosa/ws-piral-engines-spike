@@ -1,0 +1,39 @@
+{
+  "name": "piral-rails-project",
+  "private": true,
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "wait-on": "^8.0.5"
+  },
+  "scripts": {
+    "bootstrap": "npm run bootstrap:gateway && npm run bootstrap:shell && npm run bootstrap:pilets && npm run bootstrap:rails",
+    "bootstrap:gateway": "npm --prefix services/gateway install",
+    "bootstrap:shell": "npm --prefix apps/piral-shell install",
+    "bootstrap:pilets": "npm --prefix apps/pilets/new_hires install && npm --prefix apps/pilets/rehires install && npm --prefix apps/pilets/terminations install",
+    "bootstrap:rails": "cd services/rails/hr_backend && bundle install",
+
+    "predev": "npm run kill:kafka && npm run kill:ports",
+    "dev": "concurrently --kill-others-on-fail -n kafka,rails,gateway,feed,shell -c yellow,red,blue,magenta,green \"npm run dev:kafka\" \"npm run dev:rails\" \"npm run dev:gateway\" \"npm run dev:feed\" \"npm run dev:shell\"",
+    "dev:kafka": "lsof -nP -iTCP:9092 -sTCP:LISTEN >/dev/null 2>&1 && echo \"[kafka] port 9092 already in use; skipping\" || (docker compose -f infra/docker-compose.yml up -d || true)",
+    "dev:rails": "cd services/rails/hr_backend && bundle exec rails server -p 3000",
+    "dev:gateway": "npm --prefix services/gateway run dev",
+    "dev:feed": "node services/pilet-feed/server.js",
+    "dev:shell": "npm --prefix apps/piral-shell start",
+
+    "kill:ports": "node services/dev/kill-ports.js 1234 3000 4000 9000",
+    "kill:kafka": "docker compose -f infra/docker-compose.yml down || true",
+
+    "publish:pilets": "npm run publish:new_hires && npm run publish:rehires && npm run publish:terminations",
+    "publish:new_hires": "npm --prefix apps/pilets/new_hires run build",
+    "publish:rehires": "npm --prefix apps/pilets/rehires run build",
+    "publish:terminations": "npm --prefix apps/pilets/terminations run build",
+
+    "publish:cloud": "npm run publish:new_hires:cloud && npm run publish:rehires:cloud && npm run publish:terminations:cloud",
+    "publish:new_hires:cloud": "node services/dev/piral-cloud-publish.js apps/pilets/new_hires",
+    "publish:rehires:cloud": "node services/dev/piral-cloud-publish.js apps/pilets/rehires",
+    "publish:terminations:cloud": "node services/dev/piral-cloud-publish.js apps/pilets/terminations",
+
+    "kafka:up": "docker compose -f infra/docker-compose.yml up -d",
+    "kafka:down": "docker compose -f infra/docker-compose.yml down"
+  }
+}

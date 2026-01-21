@@ -1,0 +1,8 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.SsrShell = SsrShell;
+const jsx_runtime_1 = require("react/jsx-runtime");
+function SsrShell({ path }) {
+    return ((0, jsx_runtime_1.jsxs)("div", { className: "app-shell", children: [(0, jsx_runtime_1.jsxs)("aside", { className: "sidebar", children: [(0, jsx_runtime_1.jsx)("div", { className: "sidebar-brand", children: (0, jsx_runtime_1.jsx)("a", { href: "/", children: "Piral HR" }) }), (0, jsx_runtime_1.jsxs)("nav", { className: "sidebar-nav", "aria-label": "Primary", children: [(0, jsx_runtime_1.jsx)("a", { className: "sidebar-link", href: "/new_hires/", children: "New hires" }), (0, jsx_runtime_1.jsx)("a", { className: "sidebar-link", href: "/rehires/", children: "Rehires" }), (0, jsx_runtime_1.jsx)("a", { className: "sidebar-link", href: "/terminations/", children: "Terminations" })] }), (0, jsx_runtime_1.jsx)("div", { className: "sidebar-divider" }), (0, jsx_runtime_1.jsx)("ul", { className: "sidebar-menu" })] }), (0, jsx_runtime_1.jsx)("main", { className: "main", children: (0, jsx_runtime_1.jsx)("div", { className: "main-inner", children: (0, jsx_runtime_1.jsxs)("div", { style: { padding: 12 }, children: [(0, jsx_runtime_1.jsx)("div", { style: { fontWeight: 700, marginBottom: 6 }, children: "Loading\u2026" }), (0, jsx_runtime_1.jsx)("div", { style: { color: '#6b7280' }, children: "Server-rendered shell (SSR). The microfrontends will load after JavaScript hydrates." }), (0, jsx_runtime_1.jsxs)("div", { style: { marginTop: 10, color: '#6b7280' }, children: ["Path: ", (0, jsx_runtime_1.jsx)("code", { children: path })] })] }) }) })] }));
+}
+//# sourceMappingURL=SsrShell.js.map

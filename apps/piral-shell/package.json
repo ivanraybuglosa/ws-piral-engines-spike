@@ -1,0 +1,46 @@
+{
+  "name": "piral-shell",
+  "version": "1.0.0",
+  "description": "",
+  "keywords": [
+    "piral"
+  ],
+  "dependencies": {
+    "express": "^4.21.2",
+    "piral": "1.9.2",
+    "piral-base": "1.9.2",
+    "piral-core": "1.9.2",
+    "react": "^18",
+    "react-dom": "^18",
+    "react-router": "^5",
+    "react-router-dom": "^5"
+  },
+  "scripts": {
+    "start": "piral debug",
+    "build": "piral build",
+    "build:ssr": "npm run build && tsc -p ssr/tsconfig.json",
+    "start:ssr": "node ssr-dist/server.js",
+    "postinstall": "piral declaration"
+  },
+  "app": "./src/index.html",
+  "types": "dist/index.d.ts",
+  "importmap": {
+    "imports": {},
+    "inherit": [
+      "piral-base",
+      "piral-core",
+      "piral"
+    ]
+  },
+  "devDependencies": {
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@types/react-router": "^5",
+    "@types/react-router-dom": "^5",
+    "@types/express": "^4.17.21",
+    "@types/node": "latest",
+    "typescript": "latest",
+    "piral-cli": "1.9.2",
+    "piral-cli-webpack5": "1.9.2"
+  }
+}
